@@ -1,0 +1,96 @@
+# ============================================================
+# 宋健毅 K线动能理论 · 币圈自动量化交易系统 配置文件
+# 主策略: 归零轴形态策略  辅助: 动能底线/警戒线、量能、背离
+# ============================================================
+
+# 数据源 (币安公共K线接口, 无需鉴权)
+exchange:
+  name: binance
+  # 主域名 (data-api.binance.vision 为公共数据镜像, 全球可访问且免鉴权)
+  base_url: "https://data-api.binance.vision"
+  # 备用域名 (主域名不可用时切换)
+  fallback_urls:
+    - "https://api.binance.com"
+  timeout: 15
+
+# 交易标的与周期
+symbol:
+  name: "BTCUSDT"
+  # 主交易周期 (信号生成周期)
+  main_interval: "1h"
+  # 多周期共振校验周期 (归零轴四线: 15m/1h/4h/1d)
+  tf_intervals: ["15m", "1h", "4h", "1d"]
+
+# K线动能理论参数
+kinetic:
+  # 0号K线识别: 连续 N 根创新高/新低后, 出现首根不创新高/新低
+  trend_confirm_bars: 3        # 确认单边趋势所需连续创新高/新低的K线数
+  # 3号K线回看偏移 (从0号K线向前第3根, 即 offset=3)
+  lookback_offset: 3
+  # 动能底线/警戒线跌破/突破确认方式: close=收盘价, low/high=极值
+  breakout_mode: "close"
+  # 突破需成交量放大倍数 (相对过去N根均量)
+  volume_ratio_threshold: 1.2
+  volume_avg_window: 20
+
+# 归零轴形态策略参数 (主策略)
+zero_axis:
+  # 动能归零轴振荡器周期
+  fast_period: 12
+  slow_period: 26
+  signal_period: 9
+  # 归零轴回踩判定: 振荡器绝对值小于该阈值视为"贴近零轴"
+  zero_band: 0.0
+  # 多周期共振: tf_intervals 中需至少 N 个周期方向一致
+  min_tf_concordance: 3
+  # 归零轴回踩后, 快线重新上穿慢线(金叉)且站上零轴 => 强买
+  require_cross_up: true
+  # 趋势强度过滤 (落实"仅适用单边趋势, 震荡市慎用")
+  use_trend_filter: true
+  adx_threshold: 20.0          # ADX >= 该值才允许开仓
+
+# 辅助策略权重 (信号打分)
+weights:
+  zero_axis: 0.45        # 归零轴形态 (主)
+  kinetic_line: 0.25     # 动能底线/警戒线突破
+  divergence: 0.15       # 动能背离
+  volume: 0.10           # 量能配合
+  tf_concordance: 0.05   # 多周期共振
+  # 买入信号阈值 (总分 >= entry_score 触发开多)
+  entry_score_long: 0.60
+  entry_score_short: 0.60
+
+# 风控
+risk:
+  # 单笔风险占账户权益比例
+  risk_per_trade: 0.02
+  # 最大同时持仓数
+  max_positions: 3
+  # 杠杆 (币圈合约, 现货填1)
+  leverage: 1
+  # 止损方式: kinetic=动能底线, atr=ATR, pct=固定百分比
+  stop_loss_mode: "kinetic"
+  atr_period: 14
+  atr_mult: 2.0
+  fixed_pct: 0.03
+  # 止盈方式: risk_reward=固定盈亏比, trailing=动能底线跟踪
+  take_profit_mode: "risk_reward"
+  risk_reward: 2.5
+  # 是否允许做空 (币圈可双向)
+  allow_short: true
+
+# 回测
+backtest:
+  start: "2024-01-01"
+  end: "2025-12-31"
+  initial_capital: 10000.0
+  fee_rate: 0.0004         # 单边手续费 0.04%
+  slippage: 0.0005         # 滑点 0.05%
+
+# 实盘/模拟
+trading:
+  mode: "paper"            # paper | live
+  # 实盘需配置 api_key/api_secret (切勿提交到git)
+  api_key: ""
+  api_secret: ""
+  poll_seconds: 60

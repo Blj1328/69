@@ -1,0 +1,47 @@
+# 宋健毅K线动能理论 - 配置 (spec-compliant)
+meta:
+  name: kmt-iteration
+  main_interval: 4h
+  tf_intervals: [4h, 1d]
+  assets: [BTCUSDT, ETHUSDT, SOLUSDT]
+
+# 零轴 / 动能理论指标参数
+zero_axis:
+  ema_period: 52
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  price_dev_threshold: 0.025        # 价格偏离 EMA52 < 2.5%
+  dif_zero_min_pct: 0.0015         # DIF 归零最小阈值 (0.15% × 价)
+  dif_zero_atr_mult: 0.5           # DIF 归零 ATR 倍数
+  macd_turn_window: 3              # MACD 转向窗口
+  tf_concordance_need: true
+  tf_concordance_intervals: ["1d"]
+  exh_window: 8
+  atr_period: 14
+  adx_period: 14
+  vol_ma_period: 20
+
+# 风险与成本
+risk:
+  stop_atr_mult: 1.5
+  tp_atr_mult: 3.0
+  fee_rate: 0.00075                # 单边手续费
+  slippage: 0.0008                 # 单边滑点
+
+# 回测
+backtest:
+  exit_mode: kinetic_trail         # 基线
+  notional: 10000.0
+  trail_window: 20
+  trail_atr_mult: 1.5
+  trend_stop_mult: 2.0
+  range_stop_mult: 1.0
+  long_stop_mult: 1.5
+  short_stop_mult: 1.0
+
+# 信号
+signals:
+  trend_adx_threshold: 25.0
+  quality_use_adx: true
+  quality_use_vol: true

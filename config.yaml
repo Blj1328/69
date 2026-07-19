@@ -1,0 +1,46 @@
+# KMT (K-line Kinetic Theory) configuration
+# Baseline: 4h main cycle / lenient signal / kinetic_trail exit / 3 symbols (BTC, ETH, SOL)
+
+main_interval: "4h"
+tf_intervals: ["4h", "1d"]
+
+symbols:
+  - name: "BTCUSDT"
+    alias: "BTC"
+  - name: "ETHUSDT"
+    alias: "ETH"
+  - name: "SOLUSDT"
+    alias: "SOL"
+
+zero_axis:
+  ema_period: 52
+  price_dev_threshold: 0.025       # 2.5%
+  dif_zero_min_pct: 0.0015         # 0.15% * price
+  dif_zero_atr_mult: 0.5           # 0.5 * ATR
+  macd_turn_window: 3
+  tf_concordance_need: true
+  tf_concordance_intervals: ["1d"]
+  exh_window: 8
+  atr_period: 14
+  adx_period: 14
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  vol_ma_period: 20
+
+risk:
+  stop_atr_mult: 1.5
+  tp_atr_mult: 3.0
+  fee_rate: 0.00075
+  slippage: 0.0008
+
+backtest:
+  exit_mode: "kinetic_trail"
+  signal_col: "signal_lenient"
+  position_size: 1.0
+  bars_per_year_4h: 2190    # 6 * 365
+  bars_per_year_1d: 365
+
+walk_forward:
+  oos_months: 6
+  in_sample_months: 6

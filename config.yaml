@@ -1,0 +1,58 @@
+# KMT (Song Jianyi K-line Kinetic Theory) configuration
+main_interval: 4h
+tf_intervals: [4h, 1d]
+
+symbols:
+  - BTCUSDT
+  - ETHUSDT
+  - SOLUSDT
+
+zero_axis:
+  ema_period: 52
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  price_dev_threshold: 0.025      # 2.5% deviation from EMA52
+  dif_zero_min_pct: 0.0015        # 0.15% of price (DIF near-zero dynamic threshold)
+  dif_zero_atr_mult: 0.5          # 0.5 * ATR
+  macd_turn_window: 3             # HIST sign change within last 3 bars
+  tf_concordance_need: true
+  tf_concordance_intervals: ["1d"]
+  exh_window: 8
+  adx_period: 14
+  adx_threshold: 20.0
+  atr_period: 14
+  vol_ma_period: 20
+  vol_mult: 1.2
+
+risk:
+  stop_atr_mult: 1.5
+  tp_atr_mult: 3.0
+  fee_rate: 0.00075
+  slippage: 0.0008
+
+backtest:
+  exit_mode: kinetic_trail
+  position_size_pct: 1.0
+  allow_long: true
+  allow_short: true
+  signal_column: signal_lenient
+
+# Walk-forward windows: in-sample calibration + out-of-sample test
+walk_forward:
+  windows:
+    - name: "2024H1"
+      in_sample_start: "2023-07-01"
+      in_sample_end:   "2023-12-31"
+      out_sample_start: "2024-01-01"
+      out_sample_end:   "2024-06-30"
+    - name: "2024H2"
+      in_sample_start: "2024-01-01"
+      in_sample_end:   "2024-06-30"
+      out_sample_start: "2024-07-01"
+      out_sample_end:   "2024-12-31"
+    - name: "2025H1"
+      in_sample_start: "2024-07-01"
+      in_sample_end:   "2024-12-31"
+      out_sample_start: "2025-01-01"
+      out_sample_end:   "2025-06-30"

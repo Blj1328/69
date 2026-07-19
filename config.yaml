@@ -1,0 +1,43 @@
+# 宋健毅K线动能理论自动量化交易系统 - 配置
+main_interval: "4h"
+tf_intervals: ["4h", "1d"]
+
+kinetic:
+  ema_fast: 12
+  ema_slow: 26
+  ema_signal: 9
+  ema_period: 52              # spec: 归零轴 EMA52
+  price_dev_threshold: 0.025   # spec: 价格贴近EMA52 偏差<2.5%
+  dif_zero_min_pct: 0.0015     # spec: DIF归零最小阈值 0.15%×价
+  dif_zero_atr_mult: 0.5       # spec: DIF归零 ATR 乘数
+  macd_turn_window: 3          # spec: MACD转向窗口
+  tf_concordance_need: true
+  tf_concordance_intervals: ["1d"]
+  exh_window: 8                # spec: 0号K线竭尽判定窗口
+  atr_period: 14
+  adx_period: 14
+  vol_ma_period: 20
+  vol_ratio_threshold: 1.2
+
+risk:
+  stop_atr_mult: 1.5
+  tp_atr_mult: 3.0
+  fee_rate: 0.00075
+  slippage: 0.0008
+
+signal:
+  strict_exh: true
+  strict_vol: true
+  min_atr_pct: 0.0
+  adx_trend: 20.0
+
+backtest:
+  exit_mode: "kinetic_trail"   # 基线
+  allow_short: true
+  kinetic_floor_atr_mult: 1.5
+  kinetic_trail_step: 0.5
+  max_hold_bars: 200
+  position_size: 1.0
+
+universe:
+  symbols: ["BTCUSDT", "ETHUSDT", "SOLUSDT"]

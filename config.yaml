@@ -1,0 +1,37 @@
+main_interval: 4h
+tf_intervals: [4h, 1d]
+symbols: [BTCUSDT, ETHUSDT, SOLUSDT]
+
+kinetic:
+  ema_period: 52
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  atr_period: 14
+  adx_period: 14
+  adx_threshold: 18.0
+  vol_confirm_mult: 1.1
+  vol_confirm_window: 20
+  zero_axis:
+    price_dev_threshold: 0.025
+    dif_zero_min_pct: 0.0015
+    dif_zero_atr_mult: 0.5
+    macd_turn_window: 3
+    tf_concordance_need: true
+    tf_concordance_intervals: ["1d"]
+    exh_window: 8
+
+risk:
+  stop_atr_mult: 1.5
+  tp_atr_mult: 3.0
+  fee_rate: 0.00075
+  slippage: 0.0008
+
+backtest:
+  exit_mode: kinetic_trail
+  signal_col: signal_lenient
+  capital: 1.0
+
+walk_forward:
+  in_sample_months: 6
+  out_sample_months: 6

@@ -1,0 +1,263 @@
+{
+  "ts": "2026-07-19T07:46:20.217109+00:00",
+  "cells": {
+    "BTCUSDT|2024H1": {
+      "atr_spec": {
+        "n_trades": 6,
+        "net_pct": -4.801328594609698,
+        "sharpe": -0.7061478949299425,
+        "win_rate": 0.3333333333333333,
+        "long_trades": 5,
+        "short_trades": 1
+      },
+      "kinetic_trail": {
+        "n_trades": 7,
+        "net_pct": -10.907596204636489,
+        "sharpe": -2.9477740160090495,
+        "win_rate": 0.0,
+        "long_trades": 6,
+        "short_trades": 1
+      },
+      "kinetic_baseline3": {
+        "n_trades": 6,
+        "net_pct": 2.1627944488464936,
+        "sharpe": 0.15621828600178986,
+        "win_rate": 0.16666666666666666,
+        "long_trades": 5,
+        "short_trades": 1
+      }
+    },
+    "BTCUSDT|2024H2": {
+      "atr_spec": {
+        "n_trades": 8,
+        "net_pct": 3.168979625313273,
+        "sharpe": 0.3494332887278533,
+        "win_rate": 0.5,
+        "long_trades": 5,
+        "short_trades": 3
+      },
+      "kinetic_trail": {
+        "n_trades": 9,
+        "net_pct": -6.338705386614316,
+        "sharpe": -2.639586435202899,
+        "win_rate": 0.0,
+        "long_trades": 5,
+        "short_trades": 4
+      },
+      "kinetic_baseline3": {
+        "n_trades": 9,
+        "net_pct": 10.712070915340187,
+        "sharpe": 0.8297425747297293,
+        "win_rate": 0.3333333333333333,
+        "long_trades": 5,
+        "short_trades": 4
+      }
+    },
+    "BTCUSDT|2025H1": {
+      "atr_spec": {
+        "n_trades": 11,
+        "net_pct": 6.776576341253829,
+        "sharpe": 0.5168266440836256,
+        "win_rate": 0.45454545454545453,
+        "long_trades": 5,
+        "short_trades": 6
+      },
+      "kinetic_trail": {
+        "n_trades": 14,
+        "net_pct": 10.369231815824833,
+        "sharpe": 0.749428367339543,
+        "win_rate": 0.21428571428571427,
+        "long_trades": 5,
+        "short_trades": 9
+      },
+      "kinetic_baseline3": {
+        "n_trades": 15,
+        "net_pct": 11.626619127388059,
+        "sharpe": 0.8194066266547785,
+        "win_rate": 0.4666666666666667,
+        "long_trades": 5,
+        "short_trades": 10
+      }
+    },
+    "ETHUSDT|2024H1": {
+      "atr_spec": {
+        "n_trades": 4,
+        "net_pct": -1.78140868153598,
+        "sharpe": -0.23805518312037863,
+        "win_rate": 0.25,
+        "long_trades": 1,
+        "short_trades": 3
+      },
+      "kinetic_trail": {
+        "n_trades": 5,
+        "net_pct": -5.820416082160425,
+        "sharpe": -2.4783234472896836,
+        "win_rate": 0.0,
+        "long_trades": 1,
+        "short_trades": 4
+      },
+      "kinetic_baseline3": {
+        "n_trades": 5,
+        "net_pct": -3.7863931387150878,
+        "sharpe": -1.5032312062744078,
+        "win_rate": 0.2,
+        "long_trades": 1,
+        "short_trades": 4
+      }
+    },
+    "ETHUSDT|2024H2": {
+      "atr_spec": {
+        "n_trades": 4,
+        "net_pct": 4.780448082114397,
+        "sharpe": 0.4552374082373886,
+        "win_rate": 0.5,
+        "long_trades": 1,
+        "short_trades": 3
+      },
+      "kinetic_trail": {
+        "n_trades": 6,
+        "net_pct": -3.229029950023625,
+        "sharpe": -2.427543230578299,
+        "win_rate": 0.0,
+        "long_trades": 1,
+        "short_trades": 5
+      },
+      "kinetic_baseline3": {
+        "n_trades": 6,
+        "net_pct": 3.0712753050745527,
+        "sharpe": 0.7570338333282051,
+        "win_rate": 0.5,
+        "long_trades": 1,
+        "short_trades": 5
+      }
+    },
+    "ETHUSDT|2025H1": {
+      "atr_spec": {
+        "n_trades": 13,
+        "net_pct": 3.1508259766795126,
+        "sharpe": 0.1710160283195534,
+        "win_rate": 0.38461538461538464,
+        "long_trades": 5,
+        "short_trades": 8
+      },
+      "kinetic_trail": {
+        "n_trades": 17,
+        "net_pct": 17.31570320735837,
+        "sharpe": 0.8622245352183258,
+        "win_rate": 0.17647058823529413,
+        "long_trades": 5,
+        "short_trades": 12
+      },
+      "kinetic_baseline3": {
+        "n_trades": 18,
+        "net_pct": 48.32535978178082,
+        "sharpe": 1.1751341532631756,
+        "win_rate": 0.3333333333333333,
+        "long_trades": 5,
+        "short_trades": 13
+      }
+    },
+    "SOLUSDT|2024H1": {
+      "atr_spec": {
+        "n_trades": 10,
+        "net_pct": 1.172595605133206,
+        "sharpe": 0.055234204579421395,
+        "win_rate": 0.4,
+        "long_trades": 8,
+        "short_trades": 2
+      },
+      "kinetic_trail": {
+        "n_trades": 14,
+        "net_pct": 3.6429666162047862,
+        "sharpe": 0.20752538678884647,
+        "win_rate": 0.2857142857142857,
+        "long_trades": 11,
+        "short_trades": 3
+      },
+      "kinetic_baseline3": {
+        "n_trades": 15,
+        "net_pct": 4.955648691777342,
+        "sharpe": 0.2997580461792661,
+        "win_rate": 0.4666666666666667,
+        "long_trades": 12,
+        "short_trades": 3
+      }
+    },
+    "SOLUSDT|2024H2": {
+      "atr_spec": {
+        "n_trades": 9,
+        "net_pct": -20.2207822327804,
+        "sharpe": -1.2553239930532842,
+        "win_rate": 0.1111111111111111,
+        "long_trades": 4,
+        "short_trades": 5
+      },
+      "kinetic_trail": {
+        "n_trades": 13,
+        "net_pct": -20.00109564253048,
+        "sharpe": -2.4708952546426186,
+        "win_rate": 0.07692307692307693,
+        "long_trades": 5,
+        "short_trades": 8
+      },
+      "kinetic_baseline3": {
+        "n_trades": 14,
+        "net_pct": -13.337573825874035,
+        "sharpe": -1.986919352299043,
+        "win_rate": 0.21428571428571427,
+        "long_trades": 6,
+        "short_trades": 8
+      }
+    },
+    "SOLUSDT|2025H1": {
+      "atr_spec": {
+        "n_trades": 7,
+        "net_pct": -6.2897561601515735,
+        "sharpe": -0.4426341757994356,
+        "win_rate": 0.2857142857142857,
+        "long_trades": 5,
+        "short_trades": 2
+      },
+      "kinetic_trail": {
+        "n_trades": 8,
+        "net_pct": 9.516279769717745,
+        "sharpe": 0.47011330666386747,
+        "win_rate": 0.125,
+        "long_trades": 6,
+        "short_trades": 2
+      },
+      "kinetic_baseline3": {
+        "n_trades": 8,
+        "net_pct": 9.996463202422674,
+        "sharpe": 0.49757339504529874,
+        "win_rate": 0.25,
+        "long_trades": 6,
+        "short_trades": 2
+      }
+    }
+  },
+  "aggregate": {
+    "atr_spec": {
+      "avg_net": -1.5604277820648258,
+      "avg_sharpe": -0.12160151921724431,
+      "pos": 5,
+      "n_cells": 9,
+      "avg_n": 8.0
+    },
+    "kinetic_trail": {
+      "avg_net": -0.6058513174288441,
+      "avg_sharpe": -1.186092309745774,
+      "pos": 4,
+      "n_cells": 9,
+      "avg_n": 10.333333333333334
+    },
+    "kinetic_baseline3": {
+      "avg_net": 8.19180716756011,
+      "avg_sharpe": 0.11607959518097696,
+      "pos": 7,
+      "n_cells": 9,
+      "avg_n": 10.666666666666666
+    }
+  },
+  "decision_keep": true
+}

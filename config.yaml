@@ -1,0 +1,48 @@
+main_interval: 4h
+tf_intervals: [4h, 1d]
+
+kinetic:
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  ema_period: 52
+  price_dev_threshold: 0.025
+  dif_zero_min_pct: 0.0015
+  dif_zero_atr_mult: 0.5
+  macd_turn_window: 3
+  tf_concordance_need: true
+  tf_concordance_intervals: ["1d"]
+  exh_window: 8
+  atr_period: 14
+  adx_period: 14
+
+risk:
+  stop_atr_mult: 1.5
+  tp_atr_mult: 3.0
+  fee_rate: 0.00075
+  slippage: 0.0008
+
+backtest:
+  exit_mode: kinetic_trail
+  initial_capital: 100000
+  position_size_pct: 0.95
+
+signals:
+  strict: false
+  concordance_need: true
+
+symbols:
+  - BTCUSDT
+  - ETHUSDT
+  - SOLUSDT
+
+periods:
+  - name: 2024H1
+    start: "2023-12-01"
+    end: "2024-06-30"
+  - name: 2024H2
+    start: "2024-06-01"
+    end: "2024-12-31"
+  - name: 2025H1
+    start: "2024-12-01"
+    end: "2025-06-30"

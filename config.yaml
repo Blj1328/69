@@ -1,0 +1,30 @@
+main_interval: 4h
+tf_intervals: [4h, 1d]
+symbols: [BTCUSDT, ETHUSDT, SOLUSDT]
+
+zero_axis:
+  ema_period: 52
+  price_dev_threshold: 0.025
+  dif_zero_min_pct: 0.0015
+  dif_zero_atr_mult: 0.5
+  macd_turn_window: 3
+  tf_concordance_need: true
+  tf_concordance_intervals: ["1d"]
+  exh_window: 8
+  # Round-2 hypothesis (entry-side volume confirm) was validated ineffective:
+  # 1.5x MA5 filter cut trades from 9.6 to 2.4 per cell, net dropped 7.35% -> 1.12%.
+  # Disabled (0.0). Code path retained for future tuning.
+  entry_vol_mult: 0.0
+  entry_vol_window: 5
+
+risk:
+  stop_atr_mult: 1.5
+  tp_atr_mult: 3.0
+  fee_rate: 0.00075
+  slippage: 0.0008
+
+backtest:
+  exit_mode: kinetic_trail
+  fee_rate: 0.00075
+  slippage: 0.0008
+  signal: lenient
